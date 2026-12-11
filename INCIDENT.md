@@ -22,3 +22,9 @@ Symptom: The Dockerfile exposed port 8080 while the application listens on port 
 Cause: The exposed port did not match the application port.
 Fix: Changed EXPOSE 8080 to EXPOSE 8815 in Dockerfile.
 Prevent: Keep Docker port configuration consistent with the application.
+## Fault 5: Incorrect Compose port mapping
+
+Symptom: Compose forwarded traffic to container port 80 instead of port 8815.
+Cause: The container port was configured incorrectly.
+Fix: Changed the mapping to 8815:8815 in compose.yaml.
+Prevent: Verify the application's listening port before configuring Compose.

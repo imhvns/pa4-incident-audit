@@ -9,4 +9,4 @@ services:
     environment:
       - DATA_FILE=/app/data/links.log
     ports:
-      - "8815:80"
+      - "8815:8815"
