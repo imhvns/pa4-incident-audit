@@ -1,0 +1,3 @@
+seed: 15
+app_port: 8815
+app_dir: /opt/linkwatch
