@@ -10,3 +10,9 @@ Symptom: The sample summary reported 5.0 instead of the expected 10.0.
 Cause: The average latency was divided by all records instead of only the devices that were up.
 Fix: Changed the divisor to len(up) in linkwatch.py.
 Prevent: Add tests for average latency when some devices are down.
+## Fault 3: Incorrect HTTP status code
+
+Symptom: The service returned HTTP 500 when devices were down instead of HTTP 503.
+Cause: The status_code function returned the wrong status code.
+Fix: Changed the return value from 500 to 503 in linkwatch.py.
+Prevent: Add tests for HTTP responses when devices are unavailable.
