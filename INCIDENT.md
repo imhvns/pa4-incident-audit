@@ -28,3 +28,9 @@ Symptom: Compose forwarded traffic to container port 80 instead of port 8815.
 Cause: The container port was configured incorrectly.
 Fix: Changed the mapping to 8815:8815 in compose.yaml.
 Prevent: Verify the application's listening port before configuring Compose.
+## Fault 6: CI ignores failed tests
+
+Symptom: The GitHub Actions test step could succeed even when pytest reported failures.
+Cause: The command used || true to ignore the test exit code.
+Fix: Removed || true from the pytest command in .github/workflows/ci.yml.
+Prevent: Require successful tests before allowing the pipeline to continue.
