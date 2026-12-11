@@ -40,3 +40,9 @@ Symptom: The SCM polling schedule contained only four cron fields.
 Cause: Jenkins cron schedules require five fields.
 Fix: Changed the schedule to '* * * * *' in Jenkinsfile.
 Prevent: Validate cron expressions before committing pipeline changes.
+## Fault 8: Ansible handler name mismatch
+
+Symptom: The tasks referenced a handler name that did not match the registered handler.
+Cause: The notifications used lowercase linkwatch while the handler used uppercase Linkwatch.
+Fix: Changed all three notifications in ansible/site.yml to match Restart Linkwatch.
+Prevent: Use consistent handler names and validate playbooks before deployment.

@@ -20,14 +20,14 @@
         src: ../linkwatch.py
         dest: "{{ app_dir }}/linkwatch.py"
         mode: "0644"
-      notify: Restart linkwatch
+      notify: Restart Linkwatch
 
     - name: Copy server.py
       ansible.builtin.copy:
         src: ../server.py
         dest: "{{ app_dir }}/server.py"
         mode: "0644"
-      notify: Restart linkwatch
+      notify: Restart Linkwatch
 
     - name: Copy the log file
       ansible.builtin.copy:
@@ -40,7 +40,7 @@
         src: linkwatch.env.j2
         dest: /etc/linkwatch.env
         mode: "0644"
-      notify: Restart linkwatch
+      notify: Restart Linkwatch
 
     - name: Start linkwatch if it is not running
       ansible.builtin.shell:
