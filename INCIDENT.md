@@ -16,3 +16,9 @@ Symptom: The service returned HTTP 500 when devices were down instead of HTTP 50
 Cause: The status_code function returned the wrong status code.
 Fix: Changed the return value from 500 to 503 in linkwatch.py.
 Prevent: Add tests for HTTP responses when devices are unavailable.
+## Fault 4: Incorrect Docker exposed port
+
+Symptom: The Dockerfile exposed port 8080 while the application listens on port 8815.
+Cause: The exposed port did not match the application port.
+Fix: Changed EXPOSE 8080 to EXPOSE 8815 in Dockerfile.
+Prevent: Keep Docker port configuration consistent with the application.
