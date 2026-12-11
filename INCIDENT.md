@@ -34,3 +34,9 @@ Symptom: The GitHub Actions test step could succeed even when pytest reported fa
 Cause: The command used || true to ignore the test exit code.
 Fix: Removed || true from the pytest command in .github/workflows/ci.yml.
 Prevent: Require successful tests before allowing the pipeline to continue.
+## Fault 7: Invalid Jenkins polling schedule
+
+Symptom: The SCM polling schedule contained only four cron fields.
+Cause: Jenkins cron schedules require five fields.
+Fix: Changed the schedule to '* * * * *' in Jenkinsfile.
+Prevent: Validate cron expressions before committing pipeline changes.
